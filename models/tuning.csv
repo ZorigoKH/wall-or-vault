@@ -1,0 +1,54 @@
+model,settings,cv_log_loss,fold_sd
+Logistic regression,{'C': 0.001},0.04364,0.00319
+Logistic regression,{'C': 0.003},0.04,0.00383
+Logistic regression,{'C': 0.01},0.03724,0.0041
+Logistic regression,{'C': 0.03},0.03592,0.00382
+Logistic regression,{'C': 0.1},0.03527,0.00328
+Logistic regression,{'C': 0.3},0.03529,0.00306
+Decision tree,"{'max_depth': 3, 'min_samples_leaf': 50}",0.03812,0.00293
+Decision tree,"{'max_depth': 3, 'min_samples_leaf': 100}",0.03802,0.00286
+Decision tree,"{'max_depth': 3, 'min_samples_leaf': 200}",0.03802,0.00287
+Decision tree,"{'max_depth': 3, 'min_samples_leaf': 500}",0.03957,0.00314
+Decision tree,"{'max_depth': 3, 'min_samples_leaf': 1000}",0.03977,0.00272
+Decision tree,"{'max_depth': 4, 'min_samples_leaf': 50}",0.03707,0.00211
+Decision tree,"{'max_depth': 4, 'min_samples_leaf': 100}",0.03826,0.00332
+Decision tree,"{'max_depth': 4, 'min_samples_leaf': 200}",0.0404,0.0052
+Decision tree,"{'max_depth': 4, 'min_samples_leaf': 500}",0.04052,0.00494
+Decision tree,"{'max_depth': 4, 'min_samples_leaf': 1000}",0.03943,0.00273
+Decision tree,"{'max_depth': 6, 'min_samples_leaf': 50}",0.0405,0.00411
+Decision tree,"{'max_depth': 6, 'min_samples_leaf': 100}",0.04044,0.00246
+Decision tree,"{'max_depth': 6, 'min_samples_leaf': 200}",0.0398,0.00431
+Decision tree,"{'max_depth': 6, 'min_samples_leaf': 500}",0.03956,0.00419
+Decision tree,"{'max_depth': 6, 'min_samples_leaf': 1000}",0.03862,0.00302
+Decision tree,"{'max_depth': 8, 'min_samples_leaf': 50}",0.04337,0.00343
+Decision tree,"{'max_depth': 8, 'min_samples_leaf': 100}",0.04056,0.00224
+Decision tree,"{'max_depth': 8, 'min_samples_leaf': 200}",0.04162,0.00677
+Decision tree,"{'max_depth': 8, 'min_samples_leaf': 500}",0.03933,0.00427
+Decision tree,"{'max_depth': 8, 'min_samples_leaf': 1000}",0.03839,0.00293
+Decision tree,"{'max_depth': 12, 'min_samples_leaf': 50}",0.05044,0.00348
+Decision tree,"{'max_depth': 12, 'min_samples_leaf': 100}",0.05172,0.00808
+Decision tree,"{'max_depth': 12, 'min_samples_leaf': 200}",0.04964,0.00766
+Decision tree,"{'max_depth': 12, 'min_samples_leaf': 500}",0.04971,0.00308
+Decision tree,"{'max_depth': 12, 'min_samples_leaf': 1000}",0.04843,0.01192
+Random forest,"{'max_depth': 20, 'min_samples_leaf': 1}",0.03506,0.00286
+Random forest,"{'max_depth': 20, 'min_samples_leaf': 3}",0.03487,0.0028
+Random forest,"{'max_depth': 20, 'min_samples_leaf': 10}",0.03584,0.00362
+Random forest,"{'max_depth': None, 'min_samples_leaf': 1}",0.07316,0.01317
+Random forest,"{'max_depth': None, 'min_samples_leaf': 3}",0.03492,0.00338
+Random forest,"{'max_depth': None, 'min_samples_leaf': 10}",0.03581,0.00336
+XGBoost,"{'max_depth': 2, 'n_estimators': 50}",0.03648,0.0034
+XGBoost,"{'max_depth': 2, 'n_estimators': 100}",0.03514,0.00357
+XGBoost,"{'max_depth': 2, 'n_estimators': 200}",0.03461,0.00418
+XGBoost,"{'max_depth': 2, 'n_estimators': 400}",0.03439,0.00459
+XGBoost,"{'max_depth': 3, 'n_estimators': 50}",0.03528,0.00347
+XGBoost,"{'max_depth': 3, 'n_estimators': 100}",0.03434,0.00426
+XGBoost,"{'max_depth': 3, 'n_estimators': 200}",0.03411,0.00473
+XGBoost,"{'max_depth': 3, 'n_estimators': 400}",0.0344,0.00542
+XGBoost,"{'max_depth': 4, 'n_estimators': 50}",0.03449,0.00344
+XGBoost,"{'max_depth': 4, 'n_estimators': 100}",0.03389,0.00431
+XGBoost,"{'max_depth': 4, 'n_estimators': 200}",0.03401,0.00498
+XGBoost,"{'max_depth': 4, 'n_estimators': 400}",0.03443,0.00517
+XGBoost,"{'max_depth': 6, 'n_estimators': 50}",0.03421,0.0043
+XGBoost,"{'max_depth': 6, 'n_estimators': 100}",0.03412,0.00522
+XGBoost,"{'max_depth': 6, 'n_estimators': 200}",0.03482,0.00597
+XGBoost,"{'max_depth': 6, 'n_estimators': 400}",0.03657,0.00698

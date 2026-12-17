@@ -1,0 +1,7 @@
+{
+  "model_name": "XGBoost",
+  "settings": {
+    "max_depth": 4,
+    "n_estimators": 100
+  }
+}

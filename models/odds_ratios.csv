@@ -1,0 +1,15 @@
+,odds_ratio,ci_low,ci_high,p_value
+log_artist_works,0.871,0.814,0.931,0.0
+years_owned_per_10,0.937,0.895,0.98,0.005
+work_age_per_10,1.084,1.029,1.142,0.002
+dept_Other,1.222,0.658,2.27,0.525
+artist_alive,1.345,0.904,2.002,0.144
+dept_Photography,1.349,0.783,2.323,0.28
+gender_mixed,1.55,0.608,3.947,0.359
+dept_Architecture & Design,1.753,1.077,2.855,0.024
+gender_female,1.829,1.349,2.481,0.0
+cataloged,2.318,1.345,3.996,0.002
+gender_unknown,2.682,0.956,7.525,0.061
+has_image,3.259,2.25,4.72,0.0
+dept_Painting & Sculpture,12.595,9.437,16.811,0.0
+on_view_now,22.133,16.344,29.973,0.0

@@ -1,0 +1,7 @@
+,,list_size,hits,precision,share_caught
+Same as today + department,top 1% of stored,1484.0,54.841,0.037,0.061
+Same as today + department,top 5% of stored,7421.0,175.002,0.024,0.195
+Same as today + department,top 10% of stored,14841.0,213.944,0.014,0.239
+XGBoost,top 1% of stored,1484.0,161.0,0.108,0.18
+XGBoost,top 5% of stored,7421.0,365.0,0.049,0.407
+XGBoost,top 10% of stored,14841.0,476.726,0.032,0.532

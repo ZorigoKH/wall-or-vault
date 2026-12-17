@@ -1,0 +1,6 @@
+check,model,roc_auc,avg_precision,gain_top_5pct,stored_gain_top_5pct
+0. Full model,XGBoost,0.8386,0.2456,0.4732,0.2634
+1. Without the largest gallery,Same as today + department,0.7651,0.2322,0.4769,0.2089
+1. Without the largest gallery,XGBoost,0.8555,0.2793,0.5472,0.3288
+2. Without image and catalog flags,XGBoost,0.8454,0.2534,0.4796,0.2584
+3. Without on view today and artist on view,XGBoost,0.8246,0.1244,0.4245,0.2326
