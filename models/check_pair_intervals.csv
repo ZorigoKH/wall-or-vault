@@ -1,0 +1,6 @@
+,share_caught,low,high
+XGBoost,0.353,0.279,0.447
+Same as today + department,0.259,0.203,0.323
+Same as today + department + new arrival,0.292,0.232,0.359
+"XGBoost minus ""Same as today + department""",0.094,0.038,0.165
+XGBoost minus the new-arrival rule,0.061,0.009,0.128

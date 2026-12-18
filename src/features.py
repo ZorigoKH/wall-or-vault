@@ -21,7 +21,7 @@ SNAPSHOT_URL = ("https://raw.githubusercontent.com/ZorigoKH/wall-or-vault/main/"
 # "train" is used to tune and choose the models. "second" is only added to the
 # training data for the final fit: its inputs (Dec 2024) come before the training
 # outcome (Feb 2025), so it cannot fairly score a model trained on "train".
-# "test" is scored once.
+# "test" is the final check. It was scored twice (see the modeling notebook).
 PAIRS = {
     "train": ("2024-02-20", "2025-02-11"),
     "second": ("2024-12-31", "2025-12-30"),
@@ -108,6 +108,8 @@ def add_features(snapshot, date):
     df["work_age"] = day.year - year_made
     acquired = pd.to_datetime(snapshot["DateAcquired"], errors="coerce")
     df["years_owned"] = (day - acquired).dt.days / 365.25
+    # acquired in the last two years: used by one reference rule, not a model input
+    df["new_arrival"] = (df["years_owned"] <= 2).astype(int)
     height = pd.to_numeric(snapshot["Height (cm)"], errors="coerce")
     width = pd.to_numeric(snapshot["Width (cm)"], errors="coerce")
     df["log_area"] = np.log1p(height * width)
@@ -117,7 +119,6 @@ def add_features(snapshot, date):
     # the state of the online record on that day
     df["has_image"] = snapshot["HasImage"].astype(int)
     df["cataloged"] = (snapshot["Cataloged"] == "Y").astype(int)
-    df["gallery_now"] = snapshot["OnView"]
     return df
 
 

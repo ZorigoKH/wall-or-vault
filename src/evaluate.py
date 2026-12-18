@@ -43,13 +43,14 @@ def score_model(name, y_true, probability, wall_size=None):
     wall_size: the number of works to put on a "predicted wall" list
     (we use the number of works on view on the day of the prediction).
     """
+    gain_1pct, lift_1pct = gain_lift(y_true, probability, 0.01)
     row = {
         "model": name,
         "log_loss": log_loss(y_true, probability, labels=[0, 1]),
         "roc_auc": roc_auc_score(y_true, probability),
         "avg_precision": average_precision_score(y_true, probability),
-        "gain_top_1pct": gain_lift(y_true, probability, 0.01)[0],
-        "lift_top_1pct": gain_lift(y_true, probability, 0.01)[1],
+        "gain_top_1pct": gain_1pct,
+        "lift_top_1pct": lift_1pct,
         "gain_top_5pct": gain_lift(y_true, probability, 0.05)[0],
         "mean_predicted": float(np.mean(probability)),
         "actual_rate": float(np.mean(y_true)),
@@ -61,11 +62,21 @@ def score_model(name, y_true, probability, wall_size=None):
 
 
 def gain_curve(y_true, probability):
-    """Share of works taken (x) and share of next year's wall found (y)."""
-    order = np.argsort(-np.asarray(probability), kind="stable")
-    actual = np.asarray(y_true, dtype=int)[order]
-    x = np.arange(1, len(actual) + 1) / len(actual)
-    return np.insert(x, 0, 0), np.insert(np.cumsum(actual) / actual.sum(), 0, 0)
+    """Share of works taken (x) and share of next year's wall found (y).
+
+    Works with exactly the same score share their hits evenly, as in
+    `expected_hits`, so the curve does not depend on the order of the rows.
+    A block of tied works shows as a straight line.
+    """
+    scored = pd.DataFrame({
+        "actual": np.asarray(y_true, dtype=float),
+        "p": np.round(np.asarray(probability, dtype=float), 8),
+    })
+    block_rate = scored.groupby("p")["actual"].transform("mean").to_numpy()
+    order = np.argsort(-scored["p"].to_numpy(), kind="stable")
+    x = np.arange(1, len(scored) + 1) / len(scored)
+    found = np.cumsum(block_rate[order]) / scored["actual"].sum()
+    return np.insert(x, 0, 0), np.insert(found, 0, 0)
 
 
 def bootstrap_by_artist(table, y_col, prob_cols, score, n_boot=300, seed=42):

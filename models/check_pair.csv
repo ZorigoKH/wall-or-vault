@@ -1,0 +1,7 @@
+model,log_loss,roc_auc,avg_precision,gain_top_5pct,wall_list_hits,stored_gain_top_5pct
+Same as today,0.0332,0.7121,0.1639,0.4534,497.0,0.05
+Same as today + department,0.0325,0.7288,0.236,0.5194,426.1098,0.2592
+Same as today + department + new arrival,0.0347,0.7262,0.2285,0.5382,395.0698,0.2916
+Logistic regression,0.0343,0.8828,0.1568,0.5869,411.0,0.3091
+Random forest,0.0295,0.9044,0.2724,0.6361,403.0,0.3955
+XGBoost,0.0299,0.9026,0.2502,0.592,407.0,0.353

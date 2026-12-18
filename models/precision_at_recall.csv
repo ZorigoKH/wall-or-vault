@@ -1,0 +1,7 @@
+,precision_at_recall_10pct,precision_at_recall_20pct,precision_at_recall_25pct,precision_at_recall_30pct,precision_at_recall_35pct,precision_at_recall_40pct,precision_at_recall_50pct,precision_at_recall_60pct
+Same as today,0.392,0.392,0.392,0.392,0.056,0.028,0.017,0.013
+Same as today + department,0.63,0.627,0.582,0.516,0.188,0.117,0.045,0.032
+Same as today + department + new arrival,0.636,0.634,0.573,0.236,0.165,0.114,0.054,0.034
+Logistic regression,0.634,0.595,0.474,0.303,0.181,0.134,0.083,0.083
+Random forest,0.766,0.635,0.585,0.345,0.211,0.152,0.063,0.032
+XGBoost,0.677,0.628,0.558,0.402,0.232,0.178,0.078,0.035

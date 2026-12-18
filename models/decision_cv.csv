@@ -2,6 +2,18 @@
 Same as today + department,top 1% of stored,1484.0,54.841,0.037,0.061
 Same as today + department,top 5% of stored,7421.0,175.002,0.024,0.195
 Same as today + department,top 10% of stored,14841.0,213.944,0.014,0.239
+Same as today + department + new arrival,top 1% of stored,1484.0,159.543,0.108,0.178
+Same as today + department + new arrival,top 5% of stored,7421.0,305.256,0.041,0.341
+Same as today + department + new arrival,top 10% of stored,14841.0,343.708,0.023,0.384
+Logistic regression,top 1% of stored,1484.0,111.0,0.075,0.124
+Logistic regression,top 5% of stored,7421.0,298.0,0.04,0.333
+Logistic regression,top 10% of stored,14841.0,440.0,0.03,0.491
+Decision tree,top 1% of stored,1484.0,176.737,0.119,0.197
+Decision tree,top 5% of stored,7421.0,267.849,0.036,0.299
+Decision tree,top 10% of stored,14841.0,299.069,0.02,0.334
+Random forest,top 1% of stored,1484.0,142.0,0.096,0.158
+Random forest,top 5% of stored,7421.0,302.0,0.041,0.337
+Random forest,top 10% of stored,14841.0,559.0,0.038,0.624
 XGBoost,top 1% of stored,1484.0,161.0,0.108,0.18
 XGBoost,top 5% of stored,7421.0,365.0,0.049,0.407
 XGBoost,top 10% of stored,14841.0,476.726,0.032,0.532

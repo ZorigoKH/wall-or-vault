@@ -1,5 +1,6 @@
 model,roc_auc,avg_precision,gain_top_1pct,gain_top_5pct,gain_top_10pct
 Same as today + department,0.6841,0.0151,0.0602,0.1928,0.2948
+Same as today + department + new arrival,0.6956,0.0176,0.0562,0.2312,0.3282
 Logistic regression,0.7961,0.0323,0.0736,0.2028,0.4881
 Random forest,0.7464,0.0238,0.0915,0.2356,0.341
 XGBoost,0.7685,0.0274,0.0954,0.2634,0.3588

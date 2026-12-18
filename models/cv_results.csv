@@ -2,6 +2,7 @@ model,log_loss,roc_auc,avg_precision,gain_top_1pct,gain_top_5pct,wall_list_hits
 Baseline,0.0492,0.4833,0.0082,0.0088,0.044,10.9234
 Same as today,0.0422,0.6194,0.0802,0.3002,0.3245,384.0
 Same as today + department,0.0395,0.6823,0.1981,0.3023,0.4239,385.3575
+Same as today + department + new arrival,0.0372,0.7819,0.2298,0.3758,0.5182,479.1912
 Logistic regression,0.0353,0.8929,0.2546,0.3273,0.5133,416.0
 Decision tree,0.037,0.7263,0.2608,0.4018,0.5018,511.6023
 Random forest,0.0348,0.8897,0.2927,0.3695,0.5102,471.0

@@ -1,0 +1,4 @@
+,list_size,hits,precision,share_caught
+top 1% of stored,1589.0,88.0,0.055,0.087
+top 5% of stored,7946.0,247.5,0.031,0.246
+top 10% of stored,15893.0,312.0,0.02,0.31

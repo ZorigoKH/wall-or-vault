@@ -2,6 +2,9 @@
 Same as today + department,top 1% of stored,1589.0,60.592,0.038,0.06
 Same as today + department,top 5% of stored,7946.0,193.912,0.024,0.193
 Same as today + department,top 10% of stored,15893.0,296.6,0.019,0.295
+Same as today + department + new arrival,top 1% of stored,1589.0,56.517,0.036,0.056
+Same as today + department + new arrival,top 5% of stored,7946.0,232.547,0.029,0.231
+Same as today + department + new arrival,top 10% of stored,15893.0,330.197,0.021,0.328
 XGBoost,top 1% of stored,1589.0,96.0,0.06,0.095
 XGBoost,top 5% of stored,7946.0,265.0,0.033,0.263
 XGBoost,top 10% of stored,15893.0,361.0,0.023,0.359

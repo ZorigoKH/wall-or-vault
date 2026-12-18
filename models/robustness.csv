@@ -1,6 +1,12 @@
-check,model,roc_auc,avg_precision,gain_top_5pct,stored_gain_top_5pct
-0. Full model,XGBoost,0.8386,0.2456,0.4732,0.2634
-1. Without the largest gallery,Same as today + department,0.7651,0.2322,0.4769,0.2089
-1. Without the largest gallery,XGBoost,0.8555,0.2793,0.5472,0.3288
-2. Without image and catalog flags,XGBoost,0.8454,0.2534,0.4796,0.2584
-3. Without on view today and artist on view,XGBoost,0.8246,0.1244,0.4245,0.2326
+check,model,log_loss,roc_auc,avg_precision,gain_top_5pct,stored_gain_top_5pct
+0. All works,Logistic regression,0.0396,0.857,0.2221,0.4442,0.2028
+0. All works,Same as today + department,0.0413,0.7788,0.2056,0.4262,0.1928
+0. All works,Same as today + department + new arrival,0.0416,0.7859,0.1992,0.4524,0.2312
+0. All works,XGBoost,0.0397,0.8386,0.2456,0.4732,0.2634
+1. Without the largest gallery,Logistic regression,0.0346,0.845,0.2412,0.5142,0.2531
+1. Without the largest gallery,Same as today + department,0.0352,0.7651,0.2322,0.4769,0.2089
+1. Without the largest gallery,Same as today + department + new arrival,0.0353,0.7751,0.225,0.516,0.2702
+1. Without the largest gallery,XGBoost,0.0332,0.8555,0.2793,0.5472,0.3288
+2. Without image and catalog flags,XGBoost,0.0393,0.8454,0.2534,0.4796,0.2584
+3. Without on view today and artist on view,XGBoost,0.0433,0.8246,0.1244,0.4245,0.2326
+4. Without years owned,XGBoost,0.0405,0.8328,0.2401,0.4639,0.2495

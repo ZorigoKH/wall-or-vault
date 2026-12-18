@@ -1,5 +1,6 @@
 ,works_from_storage,in_top_5pct_of_stored,in_top_10pct_of_stored
 Same as today + department,200,0,0
+Same as today + department + new arrival,200,0,0
 Logistic regression,200,0,197
 Random forest,200,0,1
 XGBoost,200,0,0

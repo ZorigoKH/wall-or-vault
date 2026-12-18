@@ -1,4 +1,4 @@
-pair,wall_at_outcome,stayed_from_wall,came_out_of_storage,not_in_input_snapshot,share_not_in_input_snapshot
-train,1337,384,896,57,0.043
-second,1183,412,741,30,0.025
-test,1579,464,1006,109,0.069
+pair,works_at_outcome,wall_at_outcome,stayed_from_wall,came_out_of_storage,not_in_input_snapshot,share_not_in_input_snapshot
+train,157620,1337,384,896,57,0.043
+second,160113,1183,412,741,30,0.025
+test,161042,1579,464,1006,109,0.069

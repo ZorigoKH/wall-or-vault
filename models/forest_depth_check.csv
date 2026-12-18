@@ -1,0 +1,4 @@
+max_depth,min_samples_leaf,cv_log_loss
+12,3,0.03564
+16,3,0.03522
+20,3,0.03487

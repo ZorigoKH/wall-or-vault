@@ -1,3 +1,5 @@
 ,final model,reference,final_low,final_high,reference_low,reference_high,difference_low,difference_high
-"ROC AUC, all works",0.839,0.779,0.78,0.894,0.72,0.818,-0.009,0.126
-"Gain, top 5% of stored works",0.263,0.193,0.179,0.406,0.156,0.254,-0.001,0.17
+"ROC AUC, all works",0.839,0.779,0.781,0.896,0.722,0.825,-0.01,0.129
+"Gain, top 5% of stored works",0.263,0.193,0.16,0.406,0.15,0.254,-0.011,0.175
+"ROC AUC, all works: against the new-arrival rule",0.839,0.786,0.781,0.896,0.731,0.83,-0.012,0.115
+"Gain, top 5% of stored works: against the new-arrival rule",0.263,0.231,0.16,0.406,0.164,0.325,-0.026,0.107
