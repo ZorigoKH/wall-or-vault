@@ -1,34 +1,61 @@
 # Wall or Vault
 
-**Predicting which works in the Museum of Modern Art's collection will be on view a year from now, using only MoMA's public collection file.**
+**Which works in the Museum of Modern Art's collection will leave storage for the wall next year?**
 
-Data Bootcamp final project, Fall 2026 · Zorigtbaatar Khasbaatar
+Zorigtbaatar Khasbaatar · Data Bootcamp final project, Fall 2026
 
-The full write-up is in [`notebooks/03_final_report.ipynb`](notebooks/03_final_report.ipynb).
+[Final report](notebooks/03_final_report.ipynb) · [Exploration](notebooks/01_eda.ipynb) · [Modeling](notebooks/02_modeling.ipynb)
 
-## Summary
+## The short version
 
-- **Data:** five dated versions ("snapshots") of MoMA's public `Artworks.csv`, from February 2024 to December 2026, about 150,000 to 160,000 works each. Fewer than 1% of works are on view on any day, and the walls change a lot: only about a quarter of the works on view in February 2024 were still on view a year later.
-- **Target:** whether a work is on view about one year after the snapshot. **Inputs:** 19 facts from the earlier snapshot about the work, its artist and its online record, including whether it is on view today.
-- **Design:** pairs of snapshots split by time. Models are tuned by 5-fold cross-validation on the training pair (February 2024 to February 2025), with each artist's works kept in one fold, refitted with the second pair added (December 2024 to December 2025), and tested on December 2025 to December 2026. A first run that tuned on an overlapping year is reported in the notebooks.
-- **Result:** the final model, **XGBoost**, beats four simple references on log loss, ROC AUC and average precision. On a shortlist of the top 5% of works in storage (7,946 works), it catches 265 of the 1,006 works that came out of storage (26.3%), against 194 (19.3%) for a rule based on today's wall and the department, about 233 (23.1%) for a rule that also knows which works MoMA acquired in the last two years, and about 5% for random picking.
-- **Limits:** the 95% intervals for the gain over both rules include zero, other random seeds move the shortlist between 24.2% and 27.7%, and a list as long as the wall is a little worse than keeping today's wall. One show of 200 works by one artist moves the results: with it, a logistic regression does as well on the test and works by never-shown artists are ranked worse than by the simple rule; without it, neither is true. The target is the wall on one day, not everything shown during the year.
-- **Check pair:** on one more pair from another year (February to December 2025), not used for any choice in this run, the shortlist catches 35.3%, against 25.9% and 29.2% for the two rules, and the 95% intervals for both gaps are above zero. That pair would have picked the random forest, not XGBoost, and its outcome day is also the second pair's, so it is not untouched data.
+MoMA owns about 160,000 works and shows about 1% of them at a time. It publishes its whole collection as a public file. I used dated copies of that file to predict which works in storage would be on view about one year later.
 
-| Model (test pair, 160,113 works) | Log loss | ROC AUC | Average precision | Top 5% of all works: share of next year's wall found | Hits in a 1,183-work list (of 1,470 on view) |
-|---|---|---|---|---|---|
-| Baseline | 0.0523 | 0.500 | 0.009 | 5.0% | 11 |
-| Same as today | 0.0433 | 0.656 | 0.130 | 34.5% | 464 |
-| Same as today + department | 0.0413 | 0.779 | 0.206 | 42.6% | 455 |
-| Same as today + department + new arrival | 0.0416 | 0.786 | 0.199 | 45.2% | 379 |
-| Logistic regression | 0.0396 | 0.857 | 0.222 | 44.4% | 413 |
-| Decision tree | 0.0428 | 0.702 | 0.191 | 43.9% | 397 |
-| Random forest | 0.0406 | 0.823 | 0.248 | 46.0% | 432 |
-| **XGBoost (final)** | 0.0397 | 0.839 | 0.246 | 47.3% | 450 |
+I ranked the works that were in storage in December 2025 and kept the top 5% as a shortlist (7,946 works). A year later, 1,006 works had come out of storage. This is how many of them each shortlist caught:
 
-![Gain and precision-recall](figures/gain_and_precision_recall.png)
+| Shortlist made by | Works caught, of 1,006 |
+|---|---|
+| Random picking | about 50 (5%) |
+| Department rule: today's wall and the department | 194 (19.3%) |
+| New-arrival rule: the same, plus whether MoMA acquired the work in the last two years | about 233 (23.1%) |
+| **My model (XGBoost)** | **265 (26.3%)** |
 
-![Which inputs matter](figures/permutation_importance.png)
+![The model's shortlist catches more than both rules, but the intervals overlap.](figures/shortlist.png)
+
+The model is ahead of both rules, but not by much. The 95% intervals for both leads include zero, so one test year cannot show that the lead is more than chance.
+
+## How I tested it
+
+- **Data:** five dated versions ("snapshots") of MoMA's public `Artworks.csv`, from February 2024 to December 2026, about 150,000 to 160,000 works each.
+- **Target:** is the work on view about one year after the snapshot? **Inputs:** 19 facts from the snapshot day about the work, its artist and its online record, including whether it is on view that day.
+- **Split by time:** the models are tuned on February 2024 to February 2025 (5-fold cross-validation, with each artist's works kept in one fold), refitted with December 2024 to December 2025 added, and tested on December 2025 to December 2026.
+- **Compared:** four simple rules and four models (logistic regression, decision tree, random forest, XGBoost). XGBoost had the lowest log loss in cross-validation, so it is the final model.
+
+The next table scores all 160,113 works, on view today or not, so its top 5% is a different list from the shortlist above. "Baseline" gives every work the same chance. "Same as today" gives one chance to works on view and one to works in storage.
+
+| Test year, all works | Log loss (lower is better) | ROC AUC | Top 5% of all works: share of next year's wall found |
+|---|---|---|---|
+| Baseline | 0.0523 | 0.500 | 5.0% |
+| Same as today | 0.0433 | 0.656 | 34.5% |
+| Department rule | 0.0413 | 0.779 | 42.6% |
+| New-arrival rule | 0.0416 | 0.786 | 45.2% |
+| Logistic regression | 0.0396 | 0.857 | 44.4% |
+| Decision tree | 0.0428 | 0.702 | 43.9% |
+| Random forest | 0.0406 | 0.823 | 46.0% |
+| **XGBoost (final)** | 0.0397 | 0.839 | 47.3% |
+
+![From the top 2% of works on, the model finds more of next year's wall than both rules.](figures/gain_and_precision_recall.png)
+
+## What moved the result
+
+One show. The largest gallery of the December 2026 wall holds 200 works that are in my test data, all by Sophie Calle and all in storage a year earlier. My model ranked none of them in its top 10% of works in storage. Without those 200 works, its shortlist catches 32.9% instead of 26.3%. The file shows no sign of a show before it opens. That is the main limit of this approach.
+
+## What to keep in mind
+
+- **One test year.** The intervals for the lead over both rules include zero, and other random seeds move the model's shortlist between 24.2% and 27.7%.
+- **A check year agrees, with cautions.** On February to December 2025 (322 days), which no choice in this run used, the shortlist catches 35.3%, against 29.2% and 25.9% for the two rules. But that year would have picked the random forest, and its outcome day was used by my first run, so it is not untouched data.
+- **The test year was scored twice.** My first run tuned on a year that overlaps the training outcome. I found the flaw, fixed the design and scored the test again. Both runs are in the modeling notebook.
+- **The target is the wall on one day,** not everything shown during the year.
+- **For a list as short as the wall itself, keeping today's wall does a little better than the model** (464 works on view a year later against 450).
 
 ## Repository
 
