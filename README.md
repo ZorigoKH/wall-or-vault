@@ -43,7 +43,7 @@ The next table scores all 160,113 works, on view today or not, so its top 5% is 
 | Random forest | 0.0406 | 0.823 | 46.0% |
 | **XGBoost (final)** | 0.0397 | 0.839 | 47.3% |
 
-![From the top 2% of works on, the model finds more of next year's wall than both rules.](figures/gain_and_precision_recall.png)
+![Between the top 2% and the top 10% of works, the range shown, the model finds more of next year's wall than both rules.](figures/gain_and_precision_recall.png)
 
 ## What moved the result
 
@@ -52,7 +52,7 @@ One show. The largest gallery of the December 2026 wall holds 200 works that are
 ## What to keep in mind
 
 - **One test year.** The intervals for the lead over both rules include zero, and other random seeds move the model's shortlist between 24.2% and 27.7%.
-- **A check year agrees, with cautions.** On February to December 2025 (322 days), which no choice in this run used, the shortlist catches 35.3%, against 29.2% and 25.9% for the two rules. But that year would have picked the random forest, and its outcome day was used by my first run, so it is not untouched data.
+- **A check year agrees, with cautions.** On February to December 2025 (322 days), which no choice in this run used, the shortlist catches 35.3%, against 25.9% for the department rule and 29.2% for the new-arrival rule. But that year would have picked the random forest, and its outcome day was used by my first run, so it is not untouched data.
 - **The test year was scored twice.** My first run tuned on a year that overlaps the training outcome. I found the flaw, fixed the design and scored the test again. Both runs are in the modeling notebook.
 - **The target is the wall on one day,** not everything shown during the year.
 - **For a list as short as the wall itself, keeping today's wall does a little better than the model** (464 works on view a year later against 450).
